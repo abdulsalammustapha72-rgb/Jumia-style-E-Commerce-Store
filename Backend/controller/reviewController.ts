@@ -211,14 +211,15 @@ export const getSingleReview = async (req: Request, res: Response) => {
 export const getProductReview = async (req: Request, res: Response) => {
     try {
         const { productID } = req.params
+        const productId = String(productID)
 
-        if (!mongoose.Types.ObjectId.isValid(String(productID))) {
+        if (!mongoose.Types.ObjectId.isValid(productId)) {
             return res.status(400).json({
                 message: 'Invalid Product ID'
             })
         }
 
-        const review = await Review.find({ product: productID, approved: true }).sort({ createdAt: -1 })
+        const review = await Review.find({ product: new mongoose.Types.ObjectId(productId) , approved: true }).sort({ createdAt: -1 })
 
         return res.status(200).json({
             review

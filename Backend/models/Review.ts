@@ -27,8 +27,7 @@ const reviewSchema = new mongoose.Schema<reviewType>({
     },
     email: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
     rating: {
         type: Number,
