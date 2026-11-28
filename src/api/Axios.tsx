@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 export const api = axios.create({
-    baseURL: 'http://localhost:5500',
+    baseURL: 'https://jumia-style-e-commerce-store.onrender.com',
     withCredentials: true
 })
 
