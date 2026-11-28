@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --or-page: #edf0f5;
+  --or-card: #ffffff;
+  --or-line: #e1e6ee;
+  --or-text: #0f1b2d;
+  --or-muted: #5b6b82;
+  --or-field: #f7f9fc;
+
+  --or-ink: #0b1b2b;
+  --or-accent: #14b8a6;
+  --or-link: #0a7a6c;
+  --or-ring: rgba(20, 184, 166, 0.28);
+
+  --or-btn-bg: #0b1b2b;
+  --or-btn-fg: #ffffff;
+  --or-btn-hover: #17304b;
+
+  --or-amber: #92580a;
+  --or-blue: #1d4f9f;
+  --or-green: #0b6b50;
+  --or-red: #9f2424;
+  --or-grey: #475569;
+
+  --or-ok-bg: #e6f6f1;
+  --or-ok-fg: #0b6b50;
+  --or-ok-line: #bfe6d8;
+  --or-err-bg: #fdeded;
+  --or-err-fg: #9f2424;
+  --or-err-line: #f5c6c6;
+
+  --or-shadow: 0 1px 2px rgba(11, 27, 43, 0.06), 0 10px 28px -12px rgba(11, 27, 43, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --or-page: #060b13;
+    --or-card: #0f1a2b;
+    --or-line: #1e2b40;
+    --or-text: #e8eef7;
+    --or-muted: #8ea0b8;
+    --or-field: #0a1321;
+
+    --or-link: #5eead4;
+    --or-ring: rgba(45, 212, 191, 0.3);
+
+    --or-btn-bg: #2dd4bf;
+    --or-btn-fg: #04201c;
+    --or-btn-hover: #5eead4;
+
+    --or-amber: #fbbf24;
+    --or-blue: #7db3ff;
+    --or-green: #6ee7c2;
+    --or-red: #fca5a5;
+    --or-grey: #a7b4c6;
+
+    --or-ok-bg: #0e2a24;
+    --or-ok-fg: #6ee7c2;
+    --or-ok-line: #17483c;
+    --or-err-bg: #2e1416;
+    --or-err-fg: #fca5a5;
+    --or-err-line: #5a2327;
+
+    --or-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+body:has(:is(.orders, .order_details, .cart_empty)) {
+  background: var(--or-page);
+}
+
+:is(.orders, .order_details, .cart_empty) {
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 2.5rem));
+  margin: 2.5rem auto 4rem;
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--or-text);
+
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+
+  & h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  & p {
+    margin: 0;
+  }
+
+  & a:focus-visible,
+  & button:focus-visible {
+    outline: 2px solid var(--or-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Status badges (list + details) */
+:is(.orders, .order_details) .status {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--c, var(--or-grey));
+  background: color-mix(in srgb, var(--c, var(--or-grey)) 14%, transparent);
+  border-radius: 999px;
+}
+
+:is(.orders, .order_details) .status.pending { --c: var(--or-amber); }
+:is(.orders, .order_details) .status.processing { --c: var(--or-blue); }
+:is(.orders, .order_details) .status.shipped { --c: var(--or-link); }
+:is(.orders, .order_details) .status.delivered { --c: var(--or-green); }
+:is(.orders, .order_details) .status.cancelled { --c: var(--or-red); }
+
+.orders {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.orders > h1 {
+  margin-bottom: 0.4rem;
+}
+
+.orders .order_card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--or-card);
+  border: 1px solid var(--or-line);
+  border-radius: 18px;
+  box-shadow: var(--or-shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.orders .order_card:hover {
+  border-color: color-mix(in srgb, var(--or-accent) 55%, var(--or-line));
+  transform: translateY(-2px);
+}
+
+.orders .order_top,
+.orders .order_bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.orders .order_top > p {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.orders .order_images {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.orders .order_images img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: var(--or-field);
+  border: 1px solid var(--or-line);
+  border-radius: 12px;
+}
+
+.orders .order_images span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--or-muted);
+  background: var(--or-field);
+  border: 1px dashed var(--or-line);
+  border-radius: 12px;
+}
+
+.orders .order_bottom {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--or-line);
+}
+
+.orders .order_bottom p:first-child {
+  font-size: 0.875rem;
+  color: var(--or-muted);
+}
+
+.orders .order_bottom p:last-child {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart_empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--or-card);
+  border: 1px dashed var(--or-line);
+  border-radius: 20px;
+}
+
+.cart_empty h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cart_empty a {
+  display: inline-grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 1.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--or-btn-fg);
+  text-decoration: none;
+  background: var(--or-btn-bg);
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.cart_empty a:hover {
+  background: var(--or-btn-hover);
+}
+
+.order_details {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.order_details > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--or-link);
+  text-decoration: none;
+}
+
+.order_details > a:first-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.order_details > p {
+  font-size: 0.9375rem;
+  color: var(--or-muted);
+  text-transform: none;
+}
+
+/* "Payment: paid" reads as a plain value, so keep it capitalised */
+.order_details > p:nth-of-type(3) {
+  text-transform: capitalize;
+}
+
+/* Section headings with a rule: they split the page into real sections */
+.order_details > h3 {
+  margin: 1.75rem 0 0.35rem;
+  padding-bottom: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--or-line);
+}
+
+.order_details .checkout_item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--or-line);
+}
+
+.order_details .checkout_item img {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  object-fit: cover;
+  background: var(--or-field);
+  border-radius: 12px;
+}
+
+.order_details .checkout_item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.order_details .checkout_item > div p:first-child {
+  font-weight: 600;
+}
+
+.order_details .checkout_item > div p:last-child {
+  font-size: 0.8125rem;
+  color: var(--or-muted);
+}
+
+.order_details .checkout_item > p {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.order_details > h2 {
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* delivery address lines: name, phone, full address */
+.order_details > h3 ~ p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--or-text);
+}
+
+.order_details > h3 ~ p:has(> button) {
+  margin-top: 0.5rem;
+}
+
+/* ----- Buttons ----- */
+
+.order_details button {
+  height: 42px;
+  padding: 0 1.1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--or-text);
+  background: transparent;
+  border: 1px solid var(--or-line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.order_details button:hover {
+  background: var(--or-field);
+  border-color: color-mix(in srgb, var(--or-muted) 45%, var(--or-line));
+}
+
+.order_details button[type='submit'] {
+  font-weight: 700;
+  color: var(--or-btn-fg);
+  background: var(--or-btn-bg);
+  border-color: transparent;
+}
+
+.order_details button[type='submit']:hover {
+  background: var(--or-btn-hover);
+}
+
+.order_details button:active {
+  transform: translateY(1px);
+}
+
+.order_details .cancel_order {
+  width: fit-content;
+  margin-top: 1.5rem;
+  color: var(--or-err-fg);
+  border-color: var(--or-err-line);
+}
+
+.order_details .cancel_order:hover {
+  background: var(--or-err-bg);
+  border-color: var(--or-err-line);
+}
+
+/* ----- Edit address form ----- */
+
+.order_details .address_form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 1.25rem;
+  background: var(--or-card);
+  border: 1px solid var(--or-line);
+  border-radius: 18px;
+  box-shadow: var(--or-shadow);
+}
+
+.order_details .address_form input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--or-text);
+  background: var(--or-field);
+  border: 1px solid var(--or-line);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.order_details .address_form input::placeholder {
+  color: var(--or-muted);
+  opacity: 0.75;
+}
+
+.order_details .address_form input:focus {
+  background: var(--or-card);
+  border-color: var(--or-accent);
+  box-shadow: 0 0 0 4px var(--or-ring);
+}
+
+/* full name, phone and street take the whole row */
+.order_details .address_form input[name='fullName'],
+.order_details .address_form input[name='street'] {
+  grid-column: 1 / -1;
+}
+
+.order_details .address_form button {
+  height: 46px;
+}
+
+@media (max-width: 560px) {
+  .order_details .address_form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+}
+
+/* ----- Notices ----- */
+
+.order_details > .success,
+.order_details > .error {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.order_details > .success {
+  color: var(--or-ok-fg);
+  background: var(--or-ok-bg);
+  border-color: var(--or-ok-line);
+}
+
+.order_details > .error {
+  color: var(--or-err-fg);
+  background: var(--or-err-bg);
+  border-color: var(--or-err-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orders .order_card,
+  .order_details button {
+    transition: none;
+  }
+}
